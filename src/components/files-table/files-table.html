@@ -1,3 +1,10 @@
+<div class="selection-actions">
+  <span>{{ selectedFilesLabel() }}</span>
+  <button type="button" [disabled]="selectedFiles().length === 0" (click)="onDownloadSelected()">
+    Download selected
+  </button>
+</div>
+
 <app-table
   [items]="files"
   [columns]="columns"
@@ -6,7 +13,3 @@
   [isRowSelectable]="isFileAvailable"
   (selectionChange)="onSelectionChange($event)"
 ></app-table>
-
-<button type="button" [disabled]="selectedFiles().length === 0" (click)="onDownloadSelected()">
-  Download Selected
-</button>

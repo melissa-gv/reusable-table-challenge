@@ -1,7 +1,3 @@
-@if (selectable()) {
-  <p>{{ selectedSummary() }}</p>
-}
-
 <table>
   <thead>
     <tr>
@@ -23,7 +19,7 @@
   </thead>
   <tbody>
     @for (row of items(); track rowKey(row)) {
-      <tr>
+      <tr [class.is-selected]="selectable() && isRowSelected(row)">
         @if (selectable()) {
           <td>
             <input

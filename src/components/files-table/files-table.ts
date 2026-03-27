@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, computed, signal } from '@angular/core';
 import {
   TableColumn,
   TableComponent,
@@ -32,6 +32,13 @@ export class FilesTable {
   readonly isFileAvailable = (row: TableRowData): boolean => (row as FileItem).status === 'available';
 
   readonly selectedFiles = signal<readonly FileItem[]>([]);
+  readonly selectedFilesLabel = computed(() => {
+    const count = this.selectedFiles().length;
+    if (count === 0) {
+      return 'No files selected';
+    }
+    return `${count} ${count === 1 ? 'file' : 'files'} selected`;
+  });
 
   onSelectionChange(selectedRows: readonly TableRowData[]): void {
     this.selectedFiles.set(selectedRows.map((row) => row as FileItem));

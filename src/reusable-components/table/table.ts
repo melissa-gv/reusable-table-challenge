@@ -45,9 +45,6 @@ export class TableComponent {
       : this.items().filter((row) => this.selectedKeys().has(this.rowKey(row))),
   );
   readonly selectedCount = computed(() => this.selectedRows().length);
-  readonly selectedSummary = computed(() =>
-    this.selectedCount() === 0 ? 'None Selected' : `Selected ${this.selectedCount()}`,
-  );
   readonly isSelectAllChecked = computed(
     () => this.selectableCount() > 0 && this.selectedCount() === this.selectableCount(),
   );
@@ -112,7 +109,7 @@ export class TableComponent {
 
   rowKey(row: TableRowData): string {
     const rowRecord = row as Record<string, unknown>;
-    const key = rowRecord[this.trackByKey()]
+    const key = rowRecord[this.trackByKey()];
     return key == null ? '' : String(key);
   }
 }

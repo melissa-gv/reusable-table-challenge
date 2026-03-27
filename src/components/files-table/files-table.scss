@@ -1,0 +1,43 @@
+:host {
+  display: block;
+  margin: 1.5rem auto;
+  max-width: 1040px;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+.selection-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: 0 0 0.75rem;
+}
+
+.selection-actions span {
+  color: #5b6b84;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+button {
+  margin: 0;
+  padding: 0.55rem 1rem;
+  border: 1px solid #c5d1e3;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #12233d;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+button:enabled:hover {
+  background: #f5f8fc;
+  border-color: #99aecf;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
