@@ -1,0 +1,11 @@
+<app-table
+  [items]="files"
+  [columns]="columns"
+  [rowId]="fileRowId"
+  [isRowSelectable]="isFileAvailable"
+  (selectionChange)="onSelectionChange($event)"
+></app-table>
+
+<button type="button" [disabled]="selectedFiles().length === 0" (click)="onDownloadSelected()">
+  Download Selected
+</button>

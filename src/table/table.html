@@ -1,19 +1,44 @@
+@if (hasSelectColumn()) {
+  <p>{{ selectedSummary() }}</p>
+}
+
 <table>
   <thead>
     <tr>
-      <th>Name</th>
-      <th>Device</th>
-      <th>Path</th>
-      <th>Status</th>
+      @for (column of columns(); track $index) {
+        <th>
+          @if (isSelectColumn(column)) {
+            <input
+              type="checkbox"
+              [checked]="isSelectAllChecked()"
+              [indeterminate]="isSelectAllIndeterminate()"
+              [disabled]="selectableCount() === 0"
+              (change)="onSelectAllChange($event)"
+            />
+          } @else {
+            {{ column.header }}
+          }
+        </th>
+      }
     </tr>
   </thead>
   <tbody>
-    @for (file of files(); track file.path) {
+    @for (row of items(); track rowId()(row)) {
       <tr>
-        <td>{{ file.name }}</td>
-        <td>{{ file.device }}</td>
-        <td>{{ file.path }}</td>
-        <td>{{ file.status | titlecase }}</td>
+        @for (column of columns(); track $index) {
+          <td>
+            @if (isSelectColumn(column)) {
+            <input
+              type="checkbox"
+              [checked]="isRowSelected(row)"
+              [disabled]="!isRowSelectable()(row)"
+              (change)="onRowSelectionChange(row, $event)"
+            />
+            } @else {
+              {{ getCellDisplay(row, column) }}
+            }
+          </td>
+        }
       </tr>
     }
   </tbody>
