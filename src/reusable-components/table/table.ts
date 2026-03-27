@@ -9,7 +9,7 @@ import {
 } from '@angular/core';
 
 export interface TableColumn {
-  key: string;
+  field: string;
   header: string;
   type?: 'text' | 'select';
 }
@@ -105,7 +105,7 @@ export class TableComponent {
     }
 
     const rowRecord = row as Record<string, unknown>;
-    const value = rowRecord[column.key];
+    const value = rowRecord[column.field];
     return value == null ? '' : String(value);
   }
 
