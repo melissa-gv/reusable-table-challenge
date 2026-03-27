@@ -1,1 +1,20 @@
-<p>table works!</p>
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Device</th>
+      <th>Path</th>
+      <th>Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (file of files(); track file.path) {
+      <tr>
+        <td>{{ file.name }}</td>
+        <td>{{ file.device }}</td>
+        <td>{{ file.path }}</td>
+        <td>{{ file.status | titlecase }}</td>
+      </tr>
+    }
+  </tbody>
+</table>

@@ -1,9 +1,10 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { FileItem } from './file-item.model';
+import {TitleCasePipe} from '@angular/common';
 
 @Component({
   selector: 'app-table',
-  imports: [],
+  imports: [TitleCasePipe],
   templateUrl: './table.html',
   styleUrl: './table.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
