@@ -19,7 +19,6 @@ export class FilesTable {
   ];
 
   readonly columns: readonly TableColumn[] = [
-    { field: 'select', header: 'Select', type: 'select' },
     { field: 'name', header: 'Name' },
     { field: 'device', header: 'Device' },
     { field: 'path', header: 'Path' },

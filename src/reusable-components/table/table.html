@@ -1,43 +1,41 @@
-@if (hasSelectColumn()) {
+@if (selectable()) {
   <p>{{ selectedSummary() }}</p>
 }
 
 <table>
   <thead>
     <tr>
-      @for (column of columns(); track $index) {
+      @if (selectable()) {
         <th>
-          @if (isSelectColumn(column)) {
-            <input
-              type="checkbox"
-              [checked]="isSelectAllChecked()"
-              [indeterminate]="isSelectAllIndeterminate()"
-              [disabled]="selectableCount() === 0"
-              (change)="onSelectAllChange($event)"
-            />
-          } @else {
-            {{ column.header }}
-          }
+          <input
+            type="checkbox"
+            [checked]="isSelectAllChecked()"
+            [indeterminate]="isSelectAllIndeterminate()"
+            [disabled]="selectableCount() === 0"
+            (change)="onSelectAllChange($event)"
+          />
         </th>
+      }
+      @for (column of columns(); track $index) {
+        <th>{{ column.header }}</th>
       }
     </tr>
   </thead>
   <tbody>
     @for (row of items(); track rowId()(row)) {
       <tr>
-        @for (column of columns(); track $index) {
+        @if (selectable()) {
           <td>
-            @if (isSelectColumn(column)) {
             <input
               type="checkbox"
               [checked]="isRowSelected(row)"
               [disabled]="!isRowSelectable()(row)"
               (change)="onRowSelectionChange(row, $event)"
             />
-            } @else {
-              {{ getCellDisplay(row, column) }}
-            }
           </td>
+        }
+        @for (column of columns(); track $index) {
+          <td>{{ getCellDisplay(row, column) }}</td>
         }
       </tr>
     }
