@@ -1,7 +1,7 @@
 <app-table
   [items]="files"
   [columns]="columns"
-  [rowId]="fileRowId"
+  trackByKey="path"
   [selectable]="true"
   [isRowSelectable]="isFileAvailable"
   (selectionChange)="onSelectionChange($event)"

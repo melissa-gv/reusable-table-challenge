@@ -22,7 +22,7 @@
     </tr>
   </thead>
   <tbody>
-    @for (row of items(); track rowId()(row)) {
+    @for (row of items(); track rowKey(row)) {
       <tr>
         @if (selectable()) {
           <td>

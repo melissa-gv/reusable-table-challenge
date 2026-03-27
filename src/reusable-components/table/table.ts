@@ -8,13 +8,13 @@ import {
   signal,
 } from '@angular/core';
 
-export interface TableColumn<T> {
-  field: keyof T;
+export type TableRowData = object;
+type RowSelectableFn = (row: TableRowData) => boolean;
+
+export interface TableColumn<T extends object> {
+  field: Extract<keyof T, string>;
   header: string;
 }
-
-type RowKey = string | number;
-type RowSelectableFn = (row: unknown) => boolean;
 
 @Component({
   selector: 'app-table',
@@ -23,13 +23,13 @@ type RowSelectableFn = (row: unknown) => boolean;
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TableComponent {
-  readonly items = input.required<readonly unknown[]>();
+  readonly items = input.required<readonly TableRowData[]>();
   readonly columns = input.required<readonly TableColumn<any>[]>();
-  readonly rowId = input.required<(row: unknown) => RowKey>();
+  readonly trackByKey = input.required<string>();
   readonly selectable = input(false);
   readonly isRowSelectable = input<RowSelectableFn>(() => true);
 
-  readonly selectionChange = output<readonly unknown[]>();
+  readonly selectionChange = output<readonly TableRowData[]>();
 
   private readonly selectedKeys = signal<Set<string>>(new Set());
 
@@ -84,7 +84,7 @@ export class TableComponent {
     this.selectedKeys.set(updatedSelection);
   }
 
-  onRowSelectionChange(row: unknown, event: Event): void {
+  onRowSelectionChange(row: TableRowData, event: Event): void {
     if (!this.selectable()) {
       return;
     }
@@ -100,17 +100,19 @@ export class TableComponent {
     this.selectedKeys.set(updatedSelectedKeys);
   }
 
-  isRowSelected(row: unknown): boolean {
+  isRowSelected(row: TableRowData): boolean {
     return this.selectedKeys().has(this.rowKey(row));
   }
 
-  getCellDisplay(row: unknown, column: TableColumn<any>): string {
+  getCellDisplay(row: TableRowData, column: TableColumn<any>): string {
     const rowRecord = row as Record<string, unknown>;
     const value = rowRecord[column.field as string];
     return value == null ? '' : String(value);
   }
 
-  private rowKey(row: unknown): string {
-    return String(this.rowId()(row));
+  rowKey(row: TableRowData): string {
+    const rowRecord = row as Record<string, unknown>;
+    const key = rowRecord[this.trackByKey()]
+    return key == null ? '' : String(key);
   }
 }

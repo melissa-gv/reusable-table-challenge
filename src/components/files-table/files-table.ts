@@ -1,5 +1,9 @@
 import { Component, signal } from '@angular/core';
-import { TableColumn, TableComponent } from '../../reusable-components/table/table';
+import {
+  TableColumn,
+  TableComponent,
+  TableRowData,
+} from '../../reusable-components/table/table';
 import { FileItem } from './file-item.model';
 
 @Component({
@@ -25,15 +29,12 @@ export class FilesTable {
     { field: 'status', header: 'Status' },
   ];
 
-  readonly fileRowId = (row: unknown): string => (row as FileItem).path;
-
-  readonly isFileAvailable = (row: unknown): boolean =>
-    (row as FileItem).status === 'available';
+  readonly isFileAvailable = (row: TableRowData): boolean => (row as FileItem).status === 'available';
 
   readonly selectedFiles = signal<readonly FileItem[]>([]);
 
-  onSelectionChange(selectedRows: readonly unknown[]): void {
-    this.selectedFiles.set(selectedRows as readonly FileItem[]);
+  onSelectionChange(selectedRows: readonly TableRowData[]): void {
+    this.selectedFiles.set(selectedRows.map((row) => row as FileItem));
   }
 
   onDownloadSelected(): void {

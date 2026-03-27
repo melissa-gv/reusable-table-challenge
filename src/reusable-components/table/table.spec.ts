@@ -14,7 +14,7 @@ describe('Table', () => {
     fixture = TestBed.createComponent(TableComponent);
     fixture.componentRef.setInput('items', []);
     fixture.componentRef.setInput('columns', []);
-    fixture.componentRef.setInput('rowId', (row: unknown) => String(row));
+    fixture.componentRef.setInput('trackByKey', 'id');
     component = fixture.componentInstance;
     await fixture.whenStable();
   });
