@@ -1,5 +1,5 @@
 import { Component, signal } from '@angular/core';
-import { TableColumn, TableComponent } from '../table/table';
+import { TableColumn, TableComponent } from '../../reusable-components/table/table';
 import { FileItem } from './file-item.model';
 
 @Component({

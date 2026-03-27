@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { FilesTable } from '../files-table/files-table';
+import { FilesTable } from '../components/files-table/files-table';
 
 @Component({
   selector: 'app-root',
