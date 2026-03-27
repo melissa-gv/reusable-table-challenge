@@ -18,7 +18,7 @@ export class FilesTable {
     { name: '7za.exe', device: 'Toad', path: '\\Device\\HarddiskVolume1\\temp\\7za.exe', status: 'scheduled' },
   ];
 
-  readonly columns: readonly TableColumn[] = [
+  readonly columns: readonly TableColumn<FileItem>[] = [
     { field: 'name', header: 'Name' },
     { field: 'device', header: 'Device' },
     { field: 'path', header: 'Path' },

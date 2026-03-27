@@ -8,8 +8,8 @@ import {
   signal,
 } from '@angular/core';
 
-export interface TableColumn {
-  field: string;
+export interface TableColumn<T> {
+  field: keyof T;
   header: string;
 }
 
@@ -24,7 +24,7 @@ type RowSelectableFn = (row: unknown) => boolean;
 })
 export class TableComponent {
   readonly items = input.required<readonly unknown[]>();
-  readonly columns = input.required<readonly TableColumn[]>();
+  readonly columns = input.required<readonly TableColumn<any>[]>();
   readonly rowId = input.required<(row: unknown) => RowKey>();
   readonly selectable = input(false);
   readonly isRowSelectable = input<RowSelectableFn>(() => true);
@@ -104,9 +104,9 @@ export class TableComponent {
     return this.selectedKeys().has(this.rowKey(row));
   }
 
-  getCellDisplay(row: unknown, column: TableColumn): string {
+  getCellDisplay(row: unknown, column: TableColumn<any>): string {
     const rowRecord = row as Record<string, unknown>;
-    const value = rowRecord[column.field];
+    const value = rowRecord[column.field as string];
     return value == null ? '' : String(value);
   }
 
