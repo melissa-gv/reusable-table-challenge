@@ -94,9 +94,7 @@ describe('FilesTable', () => {
     expect(alertSpy).toHaveBeenCalledTimes(1);
     const alertMessage = alertSpy.mock.calls[0][0] as string;
     expect(alertMessage).toContain('Device: Luigi');
-    expect(alertMessage).toContain(
-      'Path: \\Device\\HarddiskVolume2\\Windows\\System32\\netsh.exe',
-    );
+    expect(alertMessage).toContain('Path: \\Device\\HarddiskVolume2\\Windows\\System32\\netsh.exe');
     expect(alertMessage).toContain('Device: Peach');
     expect(alertMessage).toContain(
       'Path: \\Device\\HarddiskVolume1\\Windows\\System32\\uxtheme.dll',

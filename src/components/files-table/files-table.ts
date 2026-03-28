@@ -1,9 +1,5 @@
 import { Component, computed, signal } from '@angular/core';
-import {
-  TableColumn,
-  TableComponent,
-  TableRowData,
-} from '../../reusable-components/table/table';
+import { TableColumn, TableComponent, TableRowData } from '../../reusable-components/table/table';
 import { FileItem } from './file-item.model';
 import { TitleCasePipe } from '@angular/common';
 
@@ -30,7 +26,8 @@ export class FilesTable {
     { field: 'status', header: 'Status' },
   ];
 
-  readonly isFileAvailable = (row: TableRowData): boolean => (row as FileItem).status === 'available';
+  readonly isFileAvailable = (row: TableRowData): boolean =>
+    (row as FileItem).status === 'available';
 
   readonly selectedFiles = signal<readonly FileItem[]>([]);
   readonly selectedFilesLabel = computed(() => {

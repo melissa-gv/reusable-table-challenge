@@ -12,9 +12,7 @@ describe('Table', () => {
   let component: TableComponent;
   let fixture: ComponentFixture<TableComponent>;
   let rows: readonly TestRow[];
-  const columns: readonly TableColumn<TestRow>[] = [
-    { field: 'name', header: 'Name' },
-  ];
+  const columns: readonly TableColumn<TestRow>[] = [{ field: 'name', header: 'Name' }];
 
   const isSelectable = (row: TableRowData): boolean => (row as TestRow).selectable;
 
@@ -87,7 +85,7 @@ describe('Table', () => {
       const headerCheckbox = getHeaderCheckbox();
 
       // Act
-      setCheckbox(headerCheckbox, true) // Select all
+      setCheckbox(headerCheckbox, true); // Select all
       setCheckbox(headerCheckbox, false); // Deselect all
 
       // Assert
@@ -114,7 +112,7 @@ describe('Table', () => {
   it('should emit selectionChange with selected rows', () => {
     // Arrange
     let latestSelection: readonly TableRowData[] = [];
-    component.selectionChange.subscribe((selected) => latestSelection = selected);
+    component.selectionChange.subscribe((selected) => (latestSelection = selected));
     const firstRowCheckbox = getRowCheckboxes()[0];
 
     // Act

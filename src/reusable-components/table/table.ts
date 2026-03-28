@@ -35,9 +35,9 @@ export interface TableCellTemplateContext {
 export class TableComponent {
   readonly items = input.required<readonly TableRowData[]>();
   readonly columns = input.required<readonly TableColumn<any>[]>();
-  readonly cellTemplates = input<
-    Partial<Record<string, TemplateRef<TableCellTemplateContext>>>
-  >({});
+  readonly cellTemplates = input<Partial<Record<string, TemplateRef<TableCellTemplateContext>>>>(
+    {},
+  );
   readonly trackByKey = input.required<string>();
   readonly selectable = input(false);
   readonly isRowSelectable = input<RowSelectableFn>(() => true);
@@ -47,9 +47,7 @@ export class TableComponent {
   private readonly selectedKeys = signal<Set<string>>(new Set());
 
   readonly selectableCount = computed(() =>
-    !this.selectable()
-      ? 0
-      : this.items().filter((row) => this.isRowSelectable()(row)).length,
+    !this.selectable() ? 0 : this.items().filter((row) => this.isRowSelectable()(row)).length,
   );
 
   readonly selectedRows = computed(() =>
@@ -132,9 +130,7 @@ export class TableComponent {
     const rowRecord = row as Record<string, unknown>;
     const key = rowRecord[this.trackByKey()];
     if (key === null || key === undefined) {
-      throw new Error(
-        `app-table: trackByKey "${this.trackByKey()}" is missing for a row.`,
-      );
+      throw new Error(`app-table: trackByKey "${this.trackByKey()}" is missing for a row.`);
     }
     return String(key);
   }
