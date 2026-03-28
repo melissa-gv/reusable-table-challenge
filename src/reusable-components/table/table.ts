@@ -131,7 +131,7 @@ export class TableComponent {
   rowKey(row: TableRowData): string {
     const rowRecord = row as Record<string, unknown>;
     const key = rowRecord[this.trackByKey()];
-    if (key === null) {
+    if (key === null || key === undefined) {
       throw new Error(
         `app-table: trackByKey "${this.trackByKey()}" is missing for a row.`,
       );
