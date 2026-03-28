@@ -1,10 +1,31 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { vi } from 'vitest';
 
 import { FilesTable } from './files-table';
 
 describe('FilesTable', () => {
   let component: FilesTable;
   let fixture: ComponentFixture<FilesTable>;
+
+  function getSelectionLabel(): HTMLElement {
+    return fixture.nativeElement.querySelector('.selection-actions span') as HTMLElement;
+  }
+
+  function getDownloadButton(): HTMLButtonElement {
+    return fixture.nativeElement.querySelector('.selection-actions button') as HTMLButtonElement;
+  }
+
+  function getRowCheckboxes(): HTMLInputElement[] {
+    return Array.from(
+      fixture.nativeElement.querySelectorAll('tbody input[type="checkbox"]'),
+    ) as HTMLInputElement[];
+  }
+
+  function setCheckbox(checkbox: HTMLInputElement, checked: boolean): void {
+    checkbox.checked = checked;
+    checkbox.dispatchEvent(new Event('change'));
+    fixture.detectChanges();
+  }
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
@@ -18,5 +39,50 @@ describe('FilesTable', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('should show "No Files Selected" initially', () => {
+    const label = getSelectionLabel();
+    expect(label.textContent?.trim()).toBe('No files selected');
+  });
+
+  it('should update selected-files label when rows are selected', () => {
+    const rowCheckboxes = getRowCheckboxes();
+
+    setCheckbox(rowCheckboxes[1], true);
+    expect(getSelectionLabel().textContent?.trim()).toBe('1 file selected');
+
+    setCheckbox(rowCheckboxes[2], true);
+    expect(getSelectionLabel().textContent?.trim()).toBe('2 files selected');
+  });
+
+  it('should keep download button disabled until a row is selected', () => {
+    const button = getDownloadButton();
+    expect(button.disabled).toBe(true);
+
+    setCheckbox(getRowCheckboxes()[1], true);
+    expect(button.disabled).toBe(false);
+  });
+
+  it('should call alert with selected device and path lines', () => {
+    const alertSpy = vi.spyOn(window, 'alert').mockImplementation(() => {});
+    const rowCheckboxes = getRowCheckboxes();
+
+    setCheckbox(rowCheckboxes[1], true);
+    setCheckbox(rowCheckboxes[2], true);
+    getDownloadButton().click();
+
+    expect(alertSpy).toHaveBeenCalledTimes(1);
+    const alertMessage = alertSpy.mock.calls[0][0] as string;
+    expect(alertMessage).toContain('Device: Luigi');
+    expect(alertMessage).toContain(
+      'Path: \\Device\\HarddiskVolume2\\Windows\\System32\\netsh.exe',
+    );
+    expect(alertMessage).toContain('Device: Peach');
+    expect(alertMessage).toContain(
+      'Path: \\Device\\HarddiskVolume1\\Windows\\System32\\uxtheme.dll',
+    );
+
+    alertSpy.mockRestore();
   });
 });
