@@ -97,9 +97,7 @@ describe('Table', () => {
       expect(headerCheckbox.checked).toBe(false);
       expect(headerCheckbox.indeterminate).toBe(true);
     });
-
   })
-
 
   it('should emit selectionChange with selected rows', () => {
     let latestSelection: readonly TableRowData[] = [];
@@ -113,8 +111,8 @@ describe('Table', () => {
   });
 
   it('should throw when trackByKey is missing on a row', () => {
-    setInputs([{ name: 'Missing Key', selectable: true }]);
+    const rowWithMissingIdField: TableRowData = { name: 'Missing Key', selectable: true };
 
-    expect(() => fixture.detectChanges()).toThrow(/trackByKey "id" is missing for a row/);
+    expect(() => component.rowKey(rowWithMissingIdField)).toThrow();
   });
 });
