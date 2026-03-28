@@ -65,11 +65,15 @@ describe('Table', () => {
     expect(component).toBeTruthy();
   });
 
-  describe("select-all", () => {
+  describe('select-all', () => {
     it('should select only selectable rows', () => {
+      // Arrange
       const headerCheckbox = getHeaderCheckbox();
+
+      // Act
       setCheckbox(headerCheckbox, true);
 
+      // Assert
       const rowCheckboxes = getRowCheckboxes();
       expect(rowCheckboxes[0].checked).toBe(true);
       expect(rowCheckboxes[1].checked).toBe(false);
@@ -79,10 +83,14 @@ describe('Table', () => {
     });
 
     it('should clear all when already selected', () => {
+      // Arrange
       const headerCheckbox = getHeaderCheckbox();
-      setCheckbox(headerCheckbox, true);
-      setCheckbox(headerCheckbox, false);
 
+      // Act
+      setCheckbox(headerCheckbox, true) // Select all
+      setCheckbox(headerCheckbox, false); // Deselect all
+
+      // Assert
       const rowCheckboxes = getRowCheckboxes();
       expect(rowCheckboxes[0].checked).toBe(false);
       expect(rowCheckboxes[2].checked).toBe(false);
@@ -90,29 +98,38 @@ describe('Table', () => {
     });
 
     it('should be indeterminate when selection is partial', () => {
+      // Arrange
       const firstRowCheckbox = getRowCheckboxes()[0];
+
+      // Act
       setCheckbox(firstRowCheckbox, true);
 
+      // Assert
       const headerCheckbox = getHeaderCheckbox();
       expect(headerCheckbox.checked).toBe(false);
       expect(headerCheckbox.indeterminate).toBe(true);
     });
-  })
+  });
 
   it('should emit selectionChange with selected rows', () => {
+    // Arrange
     let latestSelection: readonly TableRowData[] = [];
     component.selectionChange.subscribe((selected) => latestSelection = selected);
-
     const firstRowCheckbox = getRowCheckboxes()[0];
+
+    // Act
     setCheckbox(firstRowCheckbox, true);
 
+    // Assert
     expect(latestSelection.length).toBe(1);
     expect((latestSelection[0] as TestRow).id).toBe('a');
   });
 
   it('should throw when trackByKey is missing on a row', () => {
+    // Arrange
     const rowWithMissingIdField: TableRowData = { name: 'Missing Key', selectable: true };
 
+    // Act & Assert
     expect(() => component.rowKey(rowWithMissingIdField)).toThrow();
   });
 });
