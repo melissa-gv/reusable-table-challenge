@@ -5,9 +5,22 @@
   </button>
 </div>
 
+<ng-template #statusCell let-row>
+  <span class="status-cell">
+    <span
+      class="status-dot"
+      [class.is-available]="$any(row).status === 'available'"
+      [class.is-scheduled]="$any(row).status === 'scheduled'"
+      aria-hidden="true"
+    ></span>
+    {{ $any(row).status | titlecase }}
+  </span>
+</ng-template>
+
 <app-table
   [items]="files"
   [columns]="columns"
+  [cellTemplates]="{ status: statusCell }"
   trackByKey="path"
   [selectable]="true"
   [isRowSelectable]="isFileAvailable"

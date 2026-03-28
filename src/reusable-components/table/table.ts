@@ -6,7 +6,9 @@ import {
   input,
   output,
   signal,
+  TemplateRef,
 } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
 
 export type TableRowData = object;
 type RowSelectableFn = (row: TableRowData) => boolean;
@@ -16,8 +18,16 @@ export interface TableColumn<T extends object> {
   header: string;
 }
 
+export interface TableCellTemplateContext {
+  $implicit: TableRowData;
+  row: TableRowData;
+  value: unknown;
+  column: TableColumn<any>;
+}
+
 @Component({
   selector: 'app-table',
+  imports: [NgTemplateOutlet],
   templateUrl: './table.html',
   styleUrl: './table.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -25,6 +35,9 @@ export interface TableColumn<T extends object> {
 export class TableComponent {
   readonly items = input.required<readonly TableRowData[]>();
   readonly columns = input.required<readonly TableColumn<any>[]>();
+  readonly cellTemplates = input<
+    Partial<Record<string, TemplateRef<TableCellTemplateContext>>>
+  >({});
   readonly trackByKey = input.required<string>();
   readonly selectable = input(false);
   readonly isRowSelectable = input<RowSelectableFn>(() => true);
@@ -102,14 +115,27 @@ export class TableComponent {
   }
 
   getCellDisplay(row: TableRowData, column: TableColumn<any>): string {
-    const rowRecord = row as Record<string, unknown>;
-    const value = rowRecord[column.field as string];
+    const value = this.getCellValue(row, column);
     return value == null ? '' : String(value);
+  }
+
+  getCellValue(row: TableRowData, column: TableColumn<any>): unknown {
+    const rowRecord = row as Record<string, unknown>;
+    return rowRecord[column.field as string];
+  }
+
+  getCellTemplate(column: TableColumn<any>): TemplateRef<TableCellTemplateContext> | undefined {
+    return this.cellTemplates()[column.field as string];
   }
 
   rowKey(row: TableRowData): string {
     const rowRecord = row as Record<string, unknown>;
     const key = rowRecord[this.trackByKey()];
-    return key == null ? '' : String(key);
+    if (key === null) {
+      throw new Error(
+        `app-table: trackByKey "${this.trackByKey()}" is missing for a row.`,
+      );
+    }
+    return String(key);
   }
 }

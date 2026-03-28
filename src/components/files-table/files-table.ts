@@ -5,10 +5,11 @@ import {
   TableRowData,
 } from '../../reusable-components/table/table';
 import { FileItem } from './file-item.model';
+import { TitleCasePipe } from '@angular/common';
 
 @Component({
   selector: 'app-files-table',
-  imports: [TableComponent],
+  imports: [TableComponent, TitleCasePipe],
   templateUrl: './files-table.html',
   styleUrl: './files-table.scss',
 })

@@ -19,6 +19,27 @@
   font-weight: 600;
 }
 
+.status-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.status-dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 999px;
+  background: #9ba9bd;
+}
+
+.status-dot.is-available {
+  background: #16a34a;
+}
+
+.status-dot.is-scheduled {
+  background: #d97706;
+}
+
 button {
   margin: 0;
   padding: 0.55rem 1rem;

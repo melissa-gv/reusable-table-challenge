@@ -8,6 +8,7 @@
             [checked]="isSelectAllChecked()"
             [indeterminate]="isSelectAllIndeterminate()"
             [disabled]="selectableCount() === 0"
+            aria-label="Select all rows"
             (change)="onSelectAllChange($event)"
           />
         </th>
@@ -26,12 +27,27 @@
               type="checkbox"
               [checked]="isRowSelected(row)"
               [disabled]="!isRowSelectable()(row)"
+              [attr.aria-label]="'Select row ' + rowKey(row)"
               (change)="onRowSelectionChange(row, $event)"
             />
           </td>
         }
         @for (column of columns(); track $index) {
-          <td>{{ getCellDisplay(row, column) }}</td>
+          <td>
+            @if (getCellTemplate(column); as cellTemplate) {
+              <ng-container
+                [ngTemplateOutlet]="cellTemplate"
+                [ngTemplateOutletContext]="{
+                  $implicit: row,
+                  row: row,
+                  value: getCellValue(row, column),
+                  column: column
+                }"
+              ></ng-container>
+            } @else {
+              {{ getCellDisplay(row, column) }}
+            }
+          </td>
         }
       </tr>
     }
